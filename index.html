@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜡笔小新追小白 🏃</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏容器 -->
+    <div class="game-container">
+
+        <!-- 游戏标题区域 -->
+        <div class="header">
+            <h1>🏃 蜡笔小新追小白</h1>
+            <p class="subtitle">使用方向键控制小新，追到小白吧！</p>
+        </div>
+
+        <!-- 游戏信息面板 -->
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="label">得分</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">剩余时间</span>
+                <span class="value" id="timer">60</span>
+            </div>
+            <div class="info-item">
+                <span class="label">速度</span>
+                <span class="value" id="speed">100%</span>
+            </div>
+        </div>
+
+        <!-- 游戏画布区域 -->
+        <div class="game-area" id="gameArea">
+
+            <!-- 小新角色 (SVG) -->
+            <div class="player" id="player">
+                <svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 身体 -->
+                    <rect x="20" y="35" width="20" height="30" fill="#FFD700" rx="3"/>
+                    <!-- 头部 -->
+                    <ellipse cx="30" cy="20" rx="18" ry="20" fill="#FFE4B5"/>
+                    <!-- 眼睛 -->
+                    <ellipse cx="25" cy="18" rx="3" ry="4" fill="#000"/>
+                    <ellipse cx="35" cy="18" rx="3" ry="4" fill="#000"/>
+                    <!-- 眉毛 -->
+                    <path d="M 20 14 Q 25 12 28 13" stroke="#000" stroke-width="2" fill="none"/>
+                    <path d="M 32 13 Q 35 12 40 14" stroke="#000" stroke-width="2" fill="none"/>
+                    <!-- 嘴巴 -->
+                    <path d="M 23 28 Q 30 32 37 28" stroke="#000" stroke-width="1.5" fill="none"/>
+                    <!-- 腿 -->
+                    <rect x="22" y="65" width="6" height="15" fill="#4169E1" rx="2"/>
+                    <rect x="32" y="65" width="6" height="15" fill="#4169E1" rx="2"/>
+                    <!-- 手臂 -->
+                    <rect x="12" y="38" width="5" height="15" fill="#FFE4B5" rx="2"/>
+                    <rect x="43" y="38" width="5" height="15" fill="#FFE4B5" rx="2"/>
+                </svg>
+            </div>
+
+            <!-- 小白角色 (SVG) -->
+            <div class="dog" id="dog">
+                <svg viewBox="0 0 70 50" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 身体 -->
+                    <ellipse cx="35" cy="30" rx="25" ry="15" fill="#FFFFFF" stroke="#DDD" stroke-width="1"/>
+                    <!-- 头部 -->
+                    <circle cx="20" cy="20" r="12" fill="#FFFFFF" stroke="#DDD" stroke-width="1"/>
+                    <!-- 耳朵 -->
+                    <ellipse cx="15" cy="12" rx="5" ry="8" fill="#FFFFFF" stroke="#DDD" stroke-width="1"/>
+                    <ellipse cx="25" cy="12" rx="5" ry="8" fill="#FFFFFF" stroke="#DDD" stroke-width="1"/>
+                    <!-- 眼睛 -->
+                    <circle cx="17" cy="20" r="2" fill="#000"/>
+                    <circle cx="23" cy="20" r="2" fill="#000"/>
+                    <!-- 鼻子 -->
+                    <circle cx="20" cy="25" r="2" fill="#000"/>
+                    <!-- 腿 -->
+                    <rect x="18" y="40" width="4" height="8" fill="#FFFFFF" stroke="#DDD" stroke-width="1" rx="2"/>
+                    <rect x="28" y="40" width="4" height="8" fill="#FFFFFF" stroke="#DDD" stroke-width="1" rx="2"/>
+                    <rect x="38" y="40" width="4" height="8" fill="#FFFFFF" stroke="#DDD" stroke-width="1" rx="2"/>
+                    <rect x="48" y="40" width="4" height="8" fill="#FFFFFF" stroke="#DDD" stroke-width="1" rx="2"/>
+                    <!-- 尾巴 -->
+                    <path d="M 55 28 Q 62 25 65 20" stroke="#DDD" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+        </div>
+
+        <!-- 开始/结束界面 -->
+        <div class="overlay" id="overlay">
+            <div class="modal">
+                <h2 id="modalTitle">准备好了吗？</h2>
+                <p id="modalText">使用方向键 ↑↓←→ 控制小新追小白</p>
+                <p id="finalScore" class="final-score" style="display: none;"></p>
+                <button class="start-button" id="startButton">开始游戏</button>
+            </div>
+        </div>
+
+        <!-- 游戏说明 -->
+        <div class="instructions">
+            <h3>📖 游戏说明</h3>
+            <ul>
+                <li>使用 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 方向键控制小新移动</li>
+                <li>追到小白即可得分，每次得分小白速度提升 10%</li>
+                <li>在 60 秒内尽可能获得高分吧！</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- 引入游戏脚本 -->
+    <script src="game.js"></script>
+</body>
+</html>
